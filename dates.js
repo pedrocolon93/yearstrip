@@ -60,6 +60,17 @@ async function dateOf(file){
   if(t!==null)return{...t,src:'exif'};
   const n=fromName(file.name);return n?{...n,u:n.t}:{t:null,u:null,src:null}}
 
-const api={fromName,fromExif,fillByNumber,dateOf};
+/* Writes "date taken" into a JPEG that has none, so photo apps sort exported pages in swipe order. */
+function withDate(jpeg,ms){
+  const d=new Date(ms),two=n=>String(n).padStart(2,'0'),text=`${d.getFullYear()}:${two(d.getMonth()+1)}:${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}\0`;
+  /* Marker, length and "Exif", then a TIFF block at T: IFD0 (DateTime, Exif pointer), Exif IFD (taken, digitized), three dates. */
+  const T=10,seg=new Uint8Array(T+128),v=new DataView(seg.buffer),entry=(o,tag,type,n,val)=>{v.setUint16(T+o,tag);v.setUint16(T+o+2,type);v.setUint32(T+o+4,n);v.setUint32(T+o+8,val)};
+  v.setUint16(0,0xFFE1);v.setUint16(2,seg.length-2);v.setUint32(4,0x45786966);v.setUint16(T,0x4D4D);v.setUint16(T+2,42);v.setUint32(T+4,8);
+  v.setUint16(T+8,2);entry(10,0x0132,2,20,68);entry(22,0x8769,4,1,38);
+  v.setUint16(T+38,2);entry(40,0x9003,2,20,88);entry(52,0x9004,2,20,108);
+  for(const at of[68,88,108])for(let i=0;i<20;i++)seg[T+at+i]=text.charCodeAt(i);
+  const out=new Uint8Array(jpeg.length+seg.length);out.set(jpeg.subarray(0,2));out.set(seg,2);out.set(jpeg.subarray(2),2+seg.length);return out}
+
+const api={fromName,fromExif,fillByNumber,dateOf,withDate};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PhotoDates=api;
 })(globalThis);

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const{fromName,fromExif,fillByNumber,dateOf}=require('../dates.js');
+const{fromName,fromExif,fillByNumber,dateOf,withDate}=require('../dates.js');
 const at=(...a)=>+new Date(a[0],a[1]-1,...a.slice(2));
 
 test('WhatsApp names',()=>{
@@ -50,4 +50,9 @@ test('time zone puts two cameras in true order',()=>{
     w2(0x9003,28);w2(2,30);w4(20,32);w4(60,36);w2(0x9011,40);w2(2,42);w4(7,44);w4(82,48);b.write(date+'\0',T+60,'latin1');b.write(zone+'\0',T+82,'latin1');const h=Buffer.from([0xFF,0xD8,0xFF,0xE1,0,0]);h.writeUInt16BE(b.length+2,4);return fromExif(ab(Buffer.concat([h,b,Buffer.alloc(16)])))};
   const sony=zoned('2026:11:01 22:23:44','-04:00'),phone=zoned('2026:11:01 22:30:00','+09:00');
   assert.equal(sony.u,Date.UTC(2026,10,2,2,23,44));assert.equal(sony.t,at(2026,11,1,22,23,44));assert.ok(phone.u<sony.u);
+});
+test('exported pages carry their date',()=>{
+  const plain=Uint8Array.from([0xFF,0xD8,0xFF,0xE0,0,4,1,2,0xFF,0xD9]),t=at(2026,12,31,23,59,58),out=withDate(plain,t);
+  assert.deepEqual(fromExif(ab(Buffer.concat([out,Buffer.alloc(16)]))),{t,u:t});
+  assert.deepEqual([...out.subarray(0,2),...out.subarray(out.length-8)],[...plain]);
 });
