@@ -26,6 +26,7 @@ Open the hosted copy, or `index.html` in Chrome (double-click it). Drop in your 
 - **Clock badge:** the date came from WhatsApp (when it was sent) or was estimated. Click the photo, then its date, to change it. Badges are not exported.
 - **Highlights:** click a photo, then the star, to make it big and keep it big through every shuffle. Drag its red corner to resize any photo by hand.
 - **Saving:** your strip is kept in this browser, at the address you opened it from. Clearing site data removes it. Originals are never changed.
+- **Exported dates:** each page carries a date taken, 2 seconds after the page before it, so Photos keeps them in swipe order after import. The last page gets the time you opened Export. Apps that list newest first show the last page first.
 - **HEIC:** needs a browser that can open it, such as Safari. Otherwise export as JPEG first.
 
 ## Files
@@ -36,10 +37,12 @@ Open the hosted copy, or `index.html` in Chrome (double-click it). Drop in your 
 
 ## Hosting
 
-`./deploy-lightsail.sh` copies the app to the shared Lightsail box and rebuilds its container (port 3002). The shared proxy in the appNavigator repo gives it HTTPS, at the address in `yearstrip.caddy`, and App Navigator lists it from the labels in `docker-compose.yml`.
+Put `HOST=` (the server) and `KEY=` (its SSH key file) in `deploy.env`, which stays out of git. Then `./deploy-lightsail.sh` copies the app to the shared Lightsail box and rebuilds its container (port 3002). The shared proxy in the appNavigator repo gives it HTTPS, at the address in `yearstrip.caddy`, and App Navigator lists it from the labels in `docker-compose.yml`.
 
 The hosted copy tells App Navigator when it is opened and when a ZIP is exported, plus whether it's that browser's first visit of the day. Nothing about the photos is sent, and only daily totals are kept. Copies opened from a folder send nothing.
 
 Each address keeps its own saved strip, so a strip started on one address won't show up on another.
 
-Fonts: Bricolage Grotesque and Reenie Beanie, both under the SIL Open Font License.
+## License
+
+MIT, see `LICENSE`. The bundled fonts, Bricolage Grotesque and Reenie Beanie, are under the SIL Open Font License; their texts are in `licenses/`.

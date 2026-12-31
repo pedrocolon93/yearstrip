@@ -11,9 +11,13 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
-HOST="${HOST:-54.196.14.34}"
+cd "$(dirname "$0")"
+# Your server: HOST and KEY come from the environment or from deploy.env (not in git).
+ENV_HOST="${HOST:-}" ENV_KEY="${KEY:-}"
+[ -f deploy.env ] && . ./deploy.env
+HOST="${ENV_HOST:-${HOST:-}}"
+KEY="${ENV_KEY:-${KEY:-}}"
 SSH_USER="${SSH_USER:-ubuntu}"
-KEY="${KEY:-$HOME/.ssh/MacbookPro142026.pem}"
 REMOTE_DIR="${REMOTE_DIR:-/home/ubuntu/yearstrip}"
 PUBLIC_URL="${PUBLIC_URL:-https://yearstrip.pedroacolon.com}"
 # Only these are sent, so photos or exports left in this folder never are.
@@ -25,7 +29,7 @@ case "${1:-}" in
   *) sed -n '3,11p' "$0"; exit 0 ;;
 esac
 
-cd "$(dirname "$0")"
+[ -n "$HOST" ] && [ -n "$KEY" ] || { echo "✗ set HOST and KEY, or put them in deploy.env" >&2; exit 1; }
 [ -f "$KEY" ] || { echo "✗ ssh key not found at $KEY (set KEY=...)" >&2; exit 1; }
 SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval=30)
 remote() { ssh "${SSH_OPTS[@]}" "$SSH_USER@$HOST" "$@"; }
