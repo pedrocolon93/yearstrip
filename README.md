@@ -1,6 +1,22 @@
 # Yearstrip
 
-Turns about 150 photos into a 20-page seamless Instagram carousel with a scrapbook look. No account, no cost, and your photos never leave your browser.
+Turn a year of photos into one long scrapbook strip, cut into up to 20 pages that swipe seamlessly on Instagram. Drop in about 150 photos and they're placed for you in date order. No account, no cost, and your photos never leave your browser.
+
+**[Open Yearstrip](https://yearstrip.pedroacolon.com)**
+
+![Arranging photos on the strip, with one photo selected](docs/arrange.png)
+
+- **Automatic layout** in date order, with each month on its own pages when there's room
+- **Shuffle** the whole strip or one page, and lock what you like
+- **Highlight** favourites so they stay big, or drag, resize, rotate and swap by hand
+- **Six papers, three photo styles**, tape, month labels and a handwritten title
+- **Preview** the swipe, then **export** numbered JPEGs in 4:5, square or 3:4
+
+| Start | Preview | Export |
+|---|---|---|
+| ![Start screen](docs/start.png) | ![Swipe preview in a phone frame](docs/preview.png) | ![Export screen with all 20 pages](docs/export.png) |
+
+The screenshots use the drawn sample photos built into the app.
 
 ## Use it
 
