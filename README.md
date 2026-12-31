@@ -20,7 +20,7 @@ Open the hosted copy, or `index.html` in Chrome (double-click it). Drop in your 
 
 ## Hosting
 
-`./deploy-lightsail.sh` copies the app to the shared Lightsail box and rebuilds its container (port 3002). The shared Caddy in the agentMem repo gives it HTTPS, and App Navigator lists it from the labels in `docker-compose.yml`.
+`./deploy-lightsail.sh` copies the app to the shared Lightsail box and rebuilds its container (port 3002). The shared proxy in the appNavigator repo gives it HTTPS, at the address in `yearstrip.caddy`, and App Navigator lists it from the labels in `docker-compose.yml`.
 
 The hosted copy tells App Navigator when it is opened and when a ZIP is exported, plus whether it's that browser's first visit of the day. Nothing about the photos is sent, and only daily totals are kept. Copies opened from a folder send nothing.
 

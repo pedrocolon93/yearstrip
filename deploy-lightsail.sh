@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
 # deploy-lightsail.sh — Push Yearstrip to the shared Lightsail box and rebuild
-# its container. It binds host port 3002; Caddy (in ~/agentMem) owns 80/443 and
-# serves it over HTTPS. Same flow as appNavigator's and DNDLLM-Web's scripts.
+# its container. It binds host port 3002; the shared proxy (appNavigator's
+# proxy/) owns 80/443 and serves it over HTTPS. Same flow as appNavigator's and DNDLLM-Web's scripts.
 #
 # Usage:
 #   ./deploy-lightsail.sh              # rsync + docker compose up -d --build
@@ -38,6 +38,8 @@ else
   rsync -az -e "ssh ${SSH_OPTS[*]}" "${FILES[@]}" "$SSH_USER@$HOST:$REMOTE_DIR/"
   echo "▶ docker compose up -d --build"
   remote "cd $REMOTE_DIR && sudo docker compose up -d --build 2>&1" | tail -10
+  echo "▶ address in the shared proxy"
+  remote '~/appNavigator/proxy/add-site.sh yearstrip' < yearstrip.caddy
 fi
 
 echo "▶ smoke probes"

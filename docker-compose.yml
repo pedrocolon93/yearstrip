@@ -9,7 +9,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "3002:80"   # Caddy (agentMem stack) owns 80/443 and proxies here
+      - "3002:80"   # the shared proxy owns 80/443 and sends yearstrip.caddy's address here
     mem_limit: 96m
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]

@@ -1,0 +1,9 @@
+# Yearstrip (~/yearstrip stack, host port 3002). Installed by deploy-lightsail.sh.
+yearstrip.pedroacolon.com {
+	reverse_proxy 172.21.0.1:3002
+}
+
+# Its first address, from before the DNS record.
+yearstrip.54-196-14-34.sslip.io {
+	redir https://yearstrip.pedroacolon.com{uri}
+}
