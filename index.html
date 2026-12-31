@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearstrip: your year in pics, one long strip</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8h26v16H3z' fill='%23fff' stroke='%231a2421' stroke-width='3'/%3E%3Cpath d='M12 8v16M20 8v16' stroke='%23cf2f26' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3.5c5 0 6 12 11 12H21M3 18h3.5c1.8 0 3-1.5 4-3.5M14 9.300C15 7.300 16 6 17.500 6H21M18 3l3 3-3 3M18 15l3 3-3 3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.500"/><path d="M8 11V8a4 4 0 0 1 7.700-1.500"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="big" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+<symbol id="ccw" viewBox="0 0 24 24"><path d="M4 4v5h5M4.500 9A8 8 0 1 1 4 13"/></symbol>
+<symbol id="cw" viewBox="0 0 24 24"><path d="M20 4v5h-5M19.500 9A8 8 0 1 0 20 13"/></symbol>
+<symbol id="front" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M6 15H4V4h11v2M14.500 17v-5M12.300 14l2.200-2.200 2.200 2.200"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 4 2.500 5.100 5.600.800-4 4 .900 5.600-5-2.700-5 2.700.900-5.600-4-4 5.600-.800z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="1.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 16.800v.1"/></symbol>
+</defs></svg>
+
+<div class="top" role="banner">
+  <div><span class="mark"><i aria-hidden="true"></i>Yearstrip</span>
+    <button class="btn quiet" id="setupBtn" hidden aria-haspopup="dialog"></button><button class="btn need" id="undBtn" aria-controls="und" hidden></button><span class="saved wide" id="saved"></span></div>
+  <nav class="tabs" id="tabs" aria-label="Steps" hidden>
+    <button data-go="edit">Arrange</button><button data-go="swipe">Preview</button><button data-go="export">Export</button>
+  </nav>
+  <div class="right" id="editTools" hidden>
+    <button class="icon-btn" id="helpBtn" aria-label="Keyboard shortcuts" data-tip="Shortcuts"><svg class="od-icon" aria-hidden="true"><use href="#help"/></svg></button>
+    <button class="icon-btn" id="undoBtn" aria-label="Undo" data-tip="Undo"><svg class="od-icon" aria-hidden="true"><use href="#undo"/></svg></button>
+    <button class="icon-btn" id="redoBtn" aria-label="Redo" data-tip="Redo"><svg class="od-icon" aria-hidden="true"><use href="#redo"/></svg></button>
+    <button class="btn" id="addBtn" aria-label="Add photos"><svg class="od-icon" aria-hidden="true"><use href="#add"/></svg><span class="wide">Add photos</span></button>
+    <button class="btn primary" id="shufBtn"><svg class="od-icon" aria-hidden="true"><use href="#shuffle"/></svg>Shuffle</button>
+  </div>
+</div>
+
+<main>
+  <section class="view mat" id="v-empty" aria-label="Start">
+    <div class="intro"><h1>Your whole year on one long strip</h1>
+      <p>Drop in about 150 photos. They get laid out for you, ready to swipe.</p></div>
+    <div class="dz" id="dz"><canvas id="dzArt" aria-hidden="true"></canvas>
+      <div class="dz-in" id="dzIdle"><strong>Drop your photos here</strong>
+        <button class="btn primary big" id="pickBtn">Choose photos</button>
+        <button class="btn quiet" id="sampleBtn">Try it with 150 sample photos</button>
+        <small>Photos stay on this computer.</small></div>
+      <div class="dz-in" id="dzBusy" role="status" hidden><strong id="busyText">Reading photos</strong><div class="bar"><i id="busyBar"></i></div></div>
+    </div>
+    <div class="setup">
+      <div class="f"><span id="pl1">Pages</span><span class="step" role="group" aria-labelledby="pl1"><button class="icon-btn" data-step="-1" aria-label="Fewer pages"><svg class="od-icon" aria-hidden="true"><use href="#minus"/></svg></button><output class="pagesOut" aria-live="polite">20</output><button class="icon-btn" data-step="1" aria-label="More pages"><svg class="od-icon" aria-hidden="true"><use href="#add"/></svg></button></span></div>
+      <div class="f"><span>Format</span><fieldset class="seg fmt" data-name="fmt1" aria-label="Format"></fieldset></div>
+      <div class="cells" id="cells" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-edit" aria-label="Arrange" hidden>
+    <div class="stage-wrap mat" id="wrap">
+      <div class="stage" id="stage"><div class="sizer" id="sizer"><div class="strip" id="strip" role="group" aria-label="Photo strip"></div></div></div>
+      <div class="hint" id="swapHint" role="status" hidden>Pick a photo to swap with<button class="btn" id="swapCancel">Cancel</button></div>
+      <div class="tools" id="tools" role="toolbar" aria-label="Photo tools" hidden></div>
+      <aside class="und" id="und" aria-labelledby="undH" hidden>
+        <header><h2 id="undH">When were these?</h2><button class="icon-btn" id="undClose" aria-label="Close"><svg class="od-icon" aria-hidden="true"><use href="#close"/></svg></button></header>
+        <p id="undHelp" role="status"></p>
+        <div class="und-grid" id="undGrid"></div>
+        <div class="und-row"><button class="btn quiet" id="undAll">Select all</button><span class="step" role="group" aria-label="Year"><button class="icon-btn" id="undPrev" aria-label="Previous year"><svg class="od-icon" aria-hidden="true"><use href="#minus"/></svg></button><output id="undYear"></output><button class="icon-btn" id="undNext" aria-label="Next year"><svg class="od-icon" aria-hidden="true"><use href="#add"/></svg></button></span></div>
+        <div class="und-months" id="undMonths"></div>
+        <button class="btn quiet" id="undName">Order everything by file name instead</button>
+      </aside>
+    </div>
+    <div class="nav">
+      <span class="pg" id="pgNow" aria-live="off"></span>
+      <div class="map" id="map"><div class="map-in" id="mapIn" role="slider" tabindex="0" aria-label="Page navigator" aria-valuemin="1"><canvas id="mapCv"></canvas><div class="win" id="win"></div></div></div>
+      <div class="zoom">
+        <button class="btn quiet" id="zAll">Whole strip</button>
+        <button class="icon-btn up" id="zOut" aria-label="Zoom out" data-tip="Zoom out"><svg class="od-icon" aria-hidden="true"><use href="#minus"/></svg></button>
+        <input type="range" id="zoom" min="0" max="100" step="1" aria-label="Zoom">
+        <button class="icon-btn up" id="zIn" aria-label="Zoom in" data-tip="Zoom in"><svg class="od-icon" aria-hidden="true"><use href="#add"/></svg></button>
+        <button class="btn quiet" id="zPage">One page</button>
+      </div>
+    </div>
+    <div class="tray" role="group" aria-label="Look">
+      <div class="f"><span>Paper</span><fieldset class="sws" id="papers" aria-label="Paper"></fieldset></div>
+      <div class="f"><span>Photos</span><fieldset class="seg" id="styles" aria-label="Photo style"></fieldset></div>
+      <div class="f"><label for="mess">Tidy</label><input type="range" id="mess" min="0" max="100" aria-label="Messiness, from tidy to chaotic"><span aria-hidden="true">Chaotic</span></div>
+      <label class="tog"><input type="checkbox" role="switch" id="months"><i></i>Months</label>
+      <div class="f"><label class="tog"><input type="checkbox" role="switch" id="titleOn"><i></i>Title</label><input class="text" id="titleText" maxlength="32" aria-label="Title text" autocomplete="off"></div>
+    </div>
+  </section>
+
+  <section class="view mat" id="v-swipe" aria-label="Preview" hidden>
+    <div class="swipe">
+      <button class="round" id="sPrev" aria-label="Previous page"><svg class="od-icon" aria-hidden="true"><use href="#left"/></svg></button>
+      <div class="phone"><div class="screen"><header><b>Your post</b><span class="count" id="sCount" role="status"></span></header>
+        <div class="car" id="car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Swipe preview. Use the left and right arrow keys."><div class="track" id="track"></div></div>
+        <div class="dots" id="dots" aria-hidden="true"></div><p class="cap" id="cap"></p></div></div>
+      <button class="round" id="sNext" aria-label="Next page"><svg class="od-icon" aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+    <div class="swipe-foot"><span>Drag, or use the arrow keys</span><button class="btn" id="sEdit" style="color:var(--ink)">Edit this page</button></div>
+  </section>
+
+  <section class="view" id="v-export" aria-label="Export" hidden>
+    <div class="exp"><div>
+      <h1 id="xHead"></h1><p class="lead">Numbered in swipe order. Pick them in that order when you post.</p>
+      <dl><dt>Size</dt><dd id="xSize"></dd><dt>Type</dt><dd>JPEG</dd><dt>Photos</dt><dd id="xCount"></dd></dl><p class="err" id="xUnd" style="margin-bottom:16px" hidden></p>
+      <div id="xIdle"><button class="btn primary big" id="xGo"><svg class="od-icon" aria-hidden="true"><use href="#down"/></svg>Download all</button></div>
+      <div class="job" id="xBusy" hidden><p id="xText" role="status"></p><div class="bar" id="xProg" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100"><i id="xBar"></i></div><button class="btn" id="xStop">Cancel</button></div>
+      <div class="job" id="xDone" role="status" hidden><p class="ok"><svg class="od-icon" aria-hidden="true"><use href="#check"/></svg><span>Your strip is ready</span></p><p id="xInfo"></p><button class="btn primary big" id="xAgain">Save the ZIP again</button><button class="btn" id="xBack">Keep arranging</button></div>
+      <p class="err" id="xErr" role="alert" hidden></p>
+    </div><ol class="thumbs" id="thumbs"></ol></div>
+  </section>
+</main>
+
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="dropveil" id="veil" hidden>Drop to add your photos</div>
+<div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastAct" hidden></button></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<dialog id="setupDlg" aria-labelledby="sdh"><h2 id="sdh">Strip setup</h2><p>Changing this lays everything out again, locked pages included. You can undo it.</p>
+  <div class="f"><span id="pl2">Pages</span><span class="step" role="group" aria-labelledby="pl2"><button class="icon-btn" data-step="-1" aria-label="Fewer pages"><svg class="od-icon" aria-hidden="true"><use href="#minus"/></svg></button><output class="pagesOut" aria-live="polite">20</output><button class="icon-btn" data-step="1" aria-label="More pages"><svg class="od-icon" aria-hidden="true"><use href="#add"/></svg></button></span></div>
+  <div class="f"><span>Format</span><fieldset class="seg fmt" data-name="fmt2" aria-label="Format"></fieldset></div>
+  <div class="f"><span>Order by</span><fieldset class="seg" id="sorts" aria-label="Order by"><label><input type="radio" name="sort" value="date">Date taken</label><label><input type="radio" name="sort" value="name">File name</label></fieldset></div>
+  <div class="acts"><button class="btn quiet" id="resetBtn">Start over</button><button class="btn" data-close>Cancel</button><button class="btn primary" id="setupOk">Lay it out</button></div></dialog>
+<dialog id="resetDlg" aria-labelledby="rdh"><h2 id="rdh">Start over?</h2><p>This clears the strip and the copy saved in this browser. Your original files aren't touched.</p>
+  <div class="acts"><button class="btn" data-close>Keep my strip</button><button class="btn primary" id="resetOk">Start over</button></div></dialog>
+<dialog id="dateDlg" aria-labelledby="ddh"><form id="dateForm"><h2 id="ddh">When was this taken?</h2><p id="dateWhy"></p>
+  <input class="text" type="date" id="dateIn" min="1990-01-01" max="2099-12-31" required aria-label="Date taken">
+  <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Set date</button></div></form></dialog>
+<dialog id="helpDlg" aria-labelledby="hdh"><h2 id="hdh">Shortcuts</h2>
+  <dl class="keys"><dt>, and .</dt><dd>Previous or next photo</dd><dt>Arrow keys</dt><dd>Nudge the photo, or move along the strip</dd><dt>B</dt><dd>Highlight, or make smaller</dd><dt>L</dt><dd>Lock the photo</dd><dt>Delete</dt><dd>Remove the photo</dd><dt>S</dt><dd>Shuffle the strip</dd><dt>+ and −</dt><dd>Zoom</dd><dt>Ctrl or ⌘ Z</dt><dd>Undo. Add Shift to redo</dd><dt>Alt while dropping</dt><dd>Leave a photo exactly on a cut</dd><dt>Esc</dt><dd>Deselect</dd></dl>
+  <div class="acts"><button class="btn" data-close>Close</button></div></dialog>
+<script src="dates.js"></script>
+<script src="store.js"></script>
+<script src="visits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

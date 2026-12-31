@@ -1,0 +1,29 @@
+# Yearstrip
+
+Turns about 150 photos into a 20-page seamless Instagram carousel with a scrapbook look. No account, no cost, and your photos never leave your browser.
+
+## Use it
+
+Open the hosted copy, or `index.html` in Chrome (double-click it). Drop in your photos, shuffle until you like it, then **Export** for a ZIP of numbered 1080 × 1350 JPEGs.
+
+- **Order:** camera date, then a date in the file name (including WhatsApp names), then the file number next to dated neighbours. Photos with none of these wait under "without a date" until you pick their month. File dates are never used. Each month gets its own pages when there are at least as many pages as months, and time zones are used to line up photos from different cameras.
+- **Clock badge:** the date came from WhatsApp (when it was sent) or was estimated. Click the photo, then its date, to change it. Badges are not exported.
+- **Highlights:** click a photo, then the star, to make it big and keep it big through every shuffle. Drag its red corner to resize any photo by hand.
+- **Saving:** your strip is kept in this browser, at the address you opened it from. Clearing site data removes it. Originals are never changed.
+- **HEIC:** needs a browser that can open it, such as Safari. Otherwise export as JPEG first.
+
+## Files
+
+`dates.js` finds dates, `store.js` saves the strip, `visits.js` counts visits, `app.js` does layout, editing, preview and export. Run the date tests with `node --test`.
+
+`DESIGN.md` describes the look and behaviour. `design/mockup.html` is the original OpenDesign mockup, and `design/editor.png` shows an early build with the drawn sample photos.
+
+## Hosting
+
+`./deploy-lightsail.sh` copies the app to the shared Lightsail box and rebuilds its container (port 3002). The shared Caddy in the agentMem repo gives it HTTPS, and App Navigator lists it from the labels in `docker-compose.yml`.
+
+The hosted copy tells App Navigator when it is opened and when a ZIP is exported, plus whether it's that browser's first visit of the day. Nothing about the photos is sent, and only daily totals are kept. Copies opened from a folder send nothing.
+
+Each address keeps its own saved strip, so a strip started on one address won't show up on another.
+
+Fonts: Bricolage Grotesque and Reenie Beanie, both under the SIL Open Font License.

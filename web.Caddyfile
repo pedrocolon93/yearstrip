@@ -1,0 +1,42 @@
+# Serves Yearstrip inside its container. HTTPS is the shared Caddy's job.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	handle /healthz {
+		respond "ok"
+	}
+
+	# Visit counts go to the App Navigator on the same host, through this address
+	# so the page only ever talks to its own site.
+	@visit {
+		method POST
+		path /visit
+	}
+	handle @visit {
+		request_body {
+			max_size 200B
+		}
+		rewrite * /api/visits/yearstrip
+		reverse_proxy {$NAVIGATOR_UPSTREAM} {
+			header_up -Cookie
+		}
+	}
+
+	handle {
+		root * /srv
+		encode zstd gzip
+		header {
+			# Always check for a new version; unchanged files answer 304.
+			Cache-Control no-cache
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			X-Frame-Options DENY
+			# The browser itself blocks photos from being sent anywhere else.
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		}
+		file_server
+	}
+}

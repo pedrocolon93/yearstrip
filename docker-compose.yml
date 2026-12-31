@@ -1,0 +1,30 @@
+services:
+  yearstrip:
+    build: .
+    image: yearstrip:latest
+    container_name: yearstrip
+    restart: unless-stopped
+    environment:
+      NAVIGATOR_UPSTREAM: "host.docker.internal:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3002:80"   # Caddy (agentMem stack) owns 80/443 and proxies here
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    labels:
+      # App Navigator reads these to list the app and count its visits.
+      navigator.enable: "true"
+      navigator.name: "Yearstrip"
+      navigator.description: "Turn a year of photos into a seamless Instagram carousel."
+      navigator.category: "Tools"
+      navigator.icon: "image"
+      navigator.url: "https://yearstrip.pedroacolon.com"
+      navigator.health: "/healthz"
+      navigator.order: "30"
+      navigator.visits: "true"
+      navigator.visits.events: "export"

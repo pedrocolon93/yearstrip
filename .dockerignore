@@ -1,0 +1,9 @@
+*
+!web.Caddyfile
+!index.html
+!styles.css
+!fonts.css
+!dates.js
+!store.js
+!visits.js
+!app.js
